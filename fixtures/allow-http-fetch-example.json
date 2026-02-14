@@ -1,0 +1,14 @@
+{
+  "name": "Allow http.fetch only for example.com",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "fixture-2",
+    "method": "http.fetch",
+    "params": {
+      "url": "https://example.com/api/v1/data",
+      "method": "GET"
+    }
+  },
+  "expect_decision": "allow",
+  "expect_reason_contains": "allowed"
+}

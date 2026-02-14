@@ -1,0 +1,13 @@
+{
+  "name": "Block filesystem.delete",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "fixture-1",
+    "method": "filesystem.delete",
+    "params": {
+      "path": "/tmp/unsafe.txt"
+    }
+  },
+  "expect_decision": "deny",
+  "expect_reason_contains": "tool_denied"
+}

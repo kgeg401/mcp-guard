@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0",
+  "description": "Secure MCP proxy with policy enforcement and audit logging",
+  "homepage": "https://github.com/kgeg401/mcp-guard",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/kgeg401/mcp-guard/releases/download/v0.1.0/mcp-guard-windows-amd64.exe",
+      "bin": "mcp-guard-windows-amd64.exe",
+      "hash": "REPLACE_ME"
+    }
+  }
+}

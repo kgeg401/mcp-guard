@@ -1,0 +1,14 @@
+{
+  "name": "Deny http.fetch outside whitelist",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": "fixture-3",
+    "method": "http.fetch",
+    "params": {
+      "url": "https://not-example.com/leak",
+      "method": "GET"
+    }
+  },
+  "expect_decision": "deny",
+  "expect_reason_contains": "arg_rule_violation"
+}

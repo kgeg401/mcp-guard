@@ -1,0 +1,49 @@
+version: 1
+servers:
+  local_mcp:
+    command: node
+    args:
+      - ./examples/mock-mcp-server.js
+      - --stdio
+    timeout_ms: 30000
+    framing: newline
+    client_id: local-client
+    env: {}
+
+policies:
+  allow_tools:
+    - tools/call
+    - http.fetch
+    - filesystem.read
+  deny_tools:
+    - filesystem.delete
+  arg_rules:
+    - tool: http.fetch
+      path: url
+      op: regex
+      value: '^https://example\.com/.*$'
+  max_payload_bytes: 1048576
+
+redaction:
+  patterns:
+    - '(?i)api[_-]?key\s*[:=]\s*[A-Za-z0-9._-]+'
+    - '(?i)authorization\s*:\s*bearer\s+[A-Za-z0-9._-]+'
+  replace_with: '[REDACTED]'
+
+rate_limits:
+  - tool: "*"
+    client: "*"
+    rps: 20
+    burst: 20
+
+audit:
+  sink: jsonl
+  path: logs/session.jsonl
+  store_denied: true
+
+defaults:
+  deny_unknown_tools: true
+  fail_closed: true
+  server: local_mcp
+  request_excerpt_bytes: 512
+  response_excerpt_bytes: 512
